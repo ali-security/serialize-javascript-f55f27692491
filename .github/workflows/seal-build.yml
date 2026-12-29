@@ -1,0 +1,24 @@
+name: seal-build
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 12
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Pack
+        run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serialize-javascript-tgz
+          path: serialize-javascript-*.tgz
+          if-no-files-found: error
